@@ -1,40 +1,16 @@
 <div align="center">
 
-<img src="https://refhub.io/og-image.png" alt="refhub" width="100%" />
+<a href="https://refhub.io"><img src="./refhub.png" alt="refhub.io — your research, organized. Bibbi reads a paper." width="100%" /></a>
 
-# refhub
-
-> // structured_research_memory for humans, tools, and agents
-
-![frontend](https://img.shields.io/badge/frontend-refhub.io-7c3aed?style=for-the-badge)
-![backend](https://img.shields.io/badge/backend-.netlify-22c55e?style=for-the-badge)
-![cli](https://img.shields.io/badge/cli-refhub--cli-0ea5e9?style=for-the-badge)
-![skill](https://img.shields.io/badge/skill-refhub--skill-ec4899?style=for-the-badge)
-![status](https://img.shields.io/badge/status-building-06b6d4?style=for-the-badge)
+[open refhub](https://refhub.io) · [watch the demo](https://refhub.io/about) · [browse the frontend](https://github.com/refhub-io/refhub.io)
 
 </div>
 
----
+# // refhub.io
 
-refhub is a **modern reference management platform** for organizing academic publications, building citation networks, and sharing research collections.
+collect papers in a vault, connect them with notes and citations, and share a reading list with your collaborators. use keyboard shortcuts in the browser or work from the [cli](https://github.com/refhub-io/refhub-cli).
 
-it is built for the command-line generation: browser-first, keyboard-friendly, dark by default, structured enough for agents and scripts, and blunt about the difference between user workflows and automation workflows.
-
----
-
-## // see_it_in_action
-
-<div align="center">
-
-<img width="800" height="450" alt="refhub-demo-teaser" src="https://github.com/user-attachments/assets/032e57af-b0bf-47f2-ae08-be8beb80a292" />
-
-> // vaults, notes, tags, citation graphs, the inbox, smart collections, and the codex — in under 90 seconds. 
-
-> // watch the full demo at [refhub.io](https://refhub.io/about)
-
-</div>
-
-
+meet **Bibbi**, the refhub octopus. look for Bibbi in the app, [in your terminal](https://github.com/refhub-io/refhub-ascii) and [in a vault qr code](https://github.com/refhub-io/refhub-qr).
 
 ---
 
@@ -79,9 +55,9 @@ in plain english: **usable in the browser, programmable without regret.**
 | [`refhub-io/refhub-skill`](https://github.com/refhub-io/refhub-skill) | agent skill | operate the refhub api/cli — self-hosts its own claude code + codex plugin marketplaces |
 | [`refhub-io/refhub-paper-drafter`](https://github.com/refhub-io/refhub-paper-drafter) | agent skill | draft hci/visualization research papers from a vault; builds on `refhub-skill`, works standalone |
 | [`refhub-io/refhub-mcp`](https://github.com/refhub-io/refhub-mcp) | mcp experiments | earlier mcp integration work |
-| [`refhub-io/refhub-style-guide`](https://github.com/refhub-io/refhub-style-guide) | internal style guide | identity, aesthetics, copy, and product conventions |
-| [`refhub-io/refhub-ascii`](https://github.com/refhub-io/refhub-ascii) | assets | ascii logo assets |
-| [`refhub-io/refhub-qr`](https://github.com/refhub-io/refhub-qr) | assets | qr/supporting assets |
+| `refhub-io/refhub-style-guide` | internal style guide | identity, aesthetics, copy, and product conventions |
+| [`refhub-io/refhub-ascii`](https://github.com/refhub-io/refhub-ascii) | assets | Bibbi in light and dark terminals |
+| [`refhub-io/refhub-qr`](https://github.com/refhub-io/refhub-qr) | assets | branded vault qr codes |
 | [`refhub-io/.github`](https://github.com/refhub-io/.github) | org profile | this readme and github organization profile |
 
 ---
@@ -152,16 +128,12 @@ normal user auth is for people. api keys are for runtime automation. account set
 
 ---
 
-## // design_sensibility
+## // design
 
-refhub is for researchers and builders who are comfortable with dense interfaces, keyboards, and actual structure.
-
-- dark by default
-- keyboard-first
-- monospace where data matters
-- `//` as the signature pattern
-- low on marketing glaze
-- closer to a good terminal tool than a lifestyle app
+- night purple and orchid by default, with a warm cream theme for light mode
+- clear focus rings, keyboard shortcuts and compact paper cards
+- `//` headings and monospace labels for research tools
+- Bibbi on welcome screens and in empty vaults
 
 ---
 
@@ -179,20 +151,4 @@ good contributions improve data structure, permission clarity, workflow efficien
 
 ---
 
-<div align="center">
-
-// pleasant for humans • legible for developers • safe for agents
-
-</div>
-
-
-<div align="center">
-    // this software is free as in freedom.
-</div>
-<div align="center">
-    •
-</div>
-<div align="center">
-    // licensed under GPLv3. read more at <a href=https://www.gnu.org/licenses/gpl-3.0.en.html">https://www.gnu.org</a>
-</div>
-
+[licensed under GPLv3](../LICENSE.md)
