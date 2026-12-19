@@ -2,69 +2,78 @@
 
 <a href="https://refhub.io"><img src="./refhub.png" alt="refhub.io — your research, organized. Bibbi reads a paper." width="100%" /></a>
 
-[open refhub](https://refhub.io) · [watch the demo](https://refhub.io/about) · [browse the frontend](https://github.com/refhub-io/refhub.io)
+[open refhub](https://refhub.io) · [watch the demo](https://refhub.io/about) · [explore the codex](https://refhub.io/codex)
 
 </div>
 
 # // refhub.io
 
-collect papers in a vault, connect them with notes and citations, and share a reading list with your collaborators. use keyboard shortcuts in the browser or work from the [cli](https://github.com/refhub-io/refhub-cli).
+collect papers in vaults, connect them with notes and citations, and share them with the people you work with. use it in the browser, from the terminal, or through an agent. free, and open source.
 
 meet **Bibbi**, the refhub octopus. look for Bibbi in the app, [in your terminal](https://github.com/refhub-io/refhub-ascii) and [in a vault qr code](https://github.com/refhub-io/refhub-qr).
 
 ---
 
-## // current_state
+## // get_it
 
-refhub is now a multi-repo system with a clear split between product, api, cli, extension, and agent integration work.
-
-- `refhub.io` is the frontend product: vaults, papers, profiles, settings, help, and api-key management
-- `.netlify` is the backend/api layer: `/api/v1`, scoped keys, semantic scholar routes, pdf/item routes, import/export surfaces
-- `refhub-cli` and `refhub-skill` are the automation layer for humans, scripts, and agents
-- `refhub-extensions` handles browser capture
-- `refhub-paper-drafter` is a specialized agent skill built on top of `refhub-skill`/`refhub-cli`, for drafting HCI and visualization research papers from a vault
-- agent skills self-host their own Claude Code and Codex plugin marketplaces — no separate registry repo
-
-near-term work is focused on cleaner vault workflows, stronger permission semantics, better import/export/search, and safer agentic operations.
+| where | how |
+|---|---|
+| browser | [refhub.io](https://refhub.io), on a computer or a phone |
+| browser extension | [chrome and edge](https://chromewebstore.google.com/detail/refhub/ggoophlbadcgkmcpnbnfjacknccpkmgc) · [firefox](https://addons.mozilla.org/en-US/firefox/addon/refhub/) |
+| terminal | `npm install -g @refhub/cli` |
+| agents | [`refhub-skill`](https://github.com/refhub-io/refhub-skill), see [agents](#-agents) |
+| your own code | [api documentation](https://github.com/refhub-io/.netlify/blob/main/docs/API_USAGE.md) |
 
 ---
 
-## // what_we_are_building
+## // what_it_does
 
-refhub is not a prettier paper list. the target is a research memory system with explicit structure:
+- **vaults** hold papers on one topic: private, shared with chosen people as viewers or editors, or public
+- **adding papers** by doi, title, bibtex, or from the page you're reading. the inbox keeps the ones you haven't filed yet
+- **structure:** nested tags, markdown notes, reading states, and relations such as `cites`, `extends` and `contradicts`
+- **overview:** a citation graph, a tag map and a timeline for each vault
+- **finding more:** relations suggested from citations, references and recommendations for a paper, and duplicates caught before they pile up
+- **the codex,** where public vaults can be browsed, cited and forked
+- **your files stay yours:** pdfs go to your own google drive, and vaults export to bibtex, json and csv
+- **keyboard first:** press `?` in the app for every shortcut
 
-- vault-based publication management
-- public and private research collections
-- tags, metadata, relations, profiles, and settings
-- pdf and google drive attachment workflows
-- versioned api access for trusted automation
-- cli, browser extension, and agent skill surfaces
+---
 
-in plain english: **usable in the browser, programmable without regret.**
+## // where_it_is_going
+
+not promises, and not in order. the links go to the discussions.
+
+- **Bibbi as a research agent** that finds papers, drafts sections and runs the cli, with your own model key. [try the preview](https://refhub.io/bibbi)
+- **relations beyond citations:** papers suggested because they're about the same thing, in a vault ([#307](https://github.com/refhub-io/refhub.io/issues/307)) and across the codex ([#201](https://github.com/refhub-io/refhub.io/issues/201))
+- **from papers to an outline:** group a set of papers into a related-work structure ([#97](https://github.com/refhub-io/refhub.io/issues/97))
+- **working together:** vault activity in the inbox ([#224](https://github.com/refhub-io/refhub.io/issues/224)), better notifications ([#188](https://github.com/refhub-io/refhub.io/issues/188)), and forks that can take in changes from their original ([#297](https://github.com/refhub-io/refhub.io/issues/297))
+- **clearer vault analytics** ([#213](https://github.com/refhub-io/refhub.io/issues/213))
+
+missing something? [open an issue](https://github.com/refhub-io/refhub.io/issues).
 
 ---
 
 ## // repo_map
 
-| repo | role | focus |
-|---|---|---|
-| [`refhub-io/refhub.io`](https://github.com/refhub-io/refhub.io) | frontend product | vaults, papers, profiles, settings, help, api-key ui |
-| [`refhub-io/.netlify`](https://github.com/refhub-io/.netlify) | backend api | `/api/v1`, scoped auth, semantic scholar, pdf/item routes, import/export |
-| [`refhub-io/refhub-cli`](https://github.com/refhub-io/refhub-cli) | cli | command-line workflows for humans, scripts, and agents |
-| [`refhub-io/refhub-extensions`](https://github.com/refhub-io/refhub-extensions) | browser extension | save papers from the browser, chrome/firefox, mv3 |
-| [`refhub-io/refhub-skill`](https://github.com/refhub-io/refhub-skill) | agent skill | operate the refhub api/cli — self-hosts its own claude code + codex plugin marketplaces |
-| [`refhub-io/refhub-paper-drafter`](https://github.com/refhub-io/refhub-paper-drafter) | agent skill | draft hci/visualization research papers from a vault; builds on `refhub-skill`, works standalone |
-| [`refhub-io/refhub-mcp`](https://github.com/refhub-io/refhub-mcp) | mcp experiments | earlier mcp integration work |
-| `refhub-io/refhub-style-guide` | internal style guide | identity, aesthetics, copy, and product conventions |
-| [`refhub-io/refhub-ascii`](https://github.com/refhub-io/refhub-ascii) | assets | Bibbi in light and dark terminals |
-| [`refhub-io/refhub-qr`](https://github.com/refhub-io/refhub-qr) | assets | branded vault qr codes |
-| [`refhub-io/.github`](https://github.com/refhub-io/.github) | org profile | this readme and github organization profile |
+| repo | what it is |
+|---|---|
+| [`refhub.io`](https://github.com/refhub-io/refhub.io) | the web app. start here for issues and ideas |
+| [`.netlify`](https://github.com/refhub-io/.netlify) | the api: `/api/v1`, scoped keys, imports, search, sync, pdfs and request logs |
+| [`refhub-extensions`](https://github.com/refhub-io/refhub-extensions) | the browser extension for chrome and firefox |
+| [`refhub-cli`](https://github.com/refhub-io/refhub-cli) | the command line, for people, scripts and agents |
+| [`refhub-skill`](https://github.com/refhub-io/refhub-skill) | teaches agents to work with refhub |
+| [`refhub-paper-drafter`](https://github.com/refhub-io/refhub-paper-drafter) | an agent skill that drafts hci and visualization papers from a vault, every claim tied to a source |
+| [`refhub-ascii`](https://github.com/refhub-io/refhub-ascii) | Bibbi for light and dark terminals |
+| [`refhub-qr`](https://github.com/refhub-io/refhub-qr) | vault qr codes |
+| [`refhub-mcp`](https://github.com/refhub-io/refhub-mcp) | an early mcp experiment, not maintained. use `refhub-skill` |
 
 ---
 
-## // agent_support
+## // agents
 
-each agent skill repo is self-contained — no shared registry. install `refhub-skill` for general vault/api operation, `refhub-paper-drafter` for the paper-drafting workflow (works standalone, or layered on top of `refhub-skill`).
+`refhub-skill` lets an agent search, add, tag, relate and export papers. `refhub-paper-drafter` writes from a vault. each repo installs on its own.
+
+give an agent its own api key, from `account_settings → api_keys`. a key can be limited to chosen vaults and to reading, adding papers, exporting, or managing vaults. the same page lists the requests it made.
 
 **claude code**
 ```sh
@@ -74,6 +83,9 @@ claude plugin install refhub-skill@refhub-skill
 claude plugin marketplace add https://github.com/refhub-io/refhub-paper-drafter
 claude plugin install refhub-paper-drafter@refhub-paper-drafter
 ```
+
+<details>
+<summary>codex, gemini cli, opencode, cursor, windsurf and others</summary>
 
 **codex**
 
@@ -105,50 +117,23 @@ curl -O https://raw.githubusercontent.com/refhub-io/refhub-skill/main/AGENTS.md
 ```
 each skill repo's `AGENTS.md` is a full standalone copy of its skill instructions — no plugin system required.
 
----
-
-## // engineering_stance
-
-### structure_over_vibes
-if a concept matters, it should exist explicitly in the model and api.
-
-tags, relations, permissions, vault roles, scopes, and item metadata should be real things — not hidden conventions.
-
-### safe_automation
-agents and scripts should get narrow, inspectable access:
-
-- scoped api keys
-- vault restrictions
-- honest errors
-- auditability
-- eventually dry-runs, safer bulk operations, and sync surfaces
-
-### clean_boundaries
-normal user auth is for people. api keys are for runtime automation. account setup and connected services stay in the web app.
+</details>
 
 ---
 
-## // design
+## // principles
 
-- night purple and orchid by default, with a warm cream theme for light mode
-- clear focus rings, keyboard shortcuts and compact paper cards
-- `//` headings and monospace labels for research tools
-- Bibbi on welcome screens and in empty vaults
+- **structure is explicit.** tags, relations, roles and scopes are real records in the app and the api, not hidden conventions
+- **automation stays narrow.** scoped keys, dry runs for imports, bulk writes that are safe to repeat, and a log of every request
+- **people and programs sign in differently.** accounts are for people, api keys for scripts and agents
+- **the tool gets out of the way.** dense where it helps, quiet everywhere else
 
 ---
 
 ## // contributing
 
-keep the split clean:
-
-- frontend concerns belong in `refhub.io`
-- backend/api concerns belong in `.netlify`
-- cli ergonomics belong in `refhub-cli`
-- extension concerns belong in `refhub-extensions`
-- integration abstractions should follow the real backend, not outrun it
-
-good contributions improve data structure, permission clarity, workflow efficiency, integration safety, or research usability.
+issues and pull requests are welcome in the repo they belong to. each has a `CONTRIBUTING.md`. good first stops: a site the [extension](https://github.com/refhub-io/refhub-extensions) doesn't read well, or a step in the app that took you longer than it should.
 
 ---
 
-[licensed under GPLv3](../LICENSE.md)
+free software, [licensed under GPLv3](../LICENSE.md)
