@@ -1,10 +1,10 @@
-# Contributing to the RefHub GitHub profile
+# Contributing to the refhub GitHub profile
 
 This repo controls the public GitHub organization profile and related org-level docs.
 
 ## Brand, style, and identity
 
-Before editing the org profile, compare wording with `refhub-style-guide/refhub-identity.md`. Keep it concise, lowercase where that is part of the RefHub voice, accurate about active/archived repos, and free of local-only operational detail.
+Before editing the org profile, compare wording with `refhub-style-guide/refhub-identity.md`. Keep it concise, lowercase where that is part of the refhub voice, accurate about active/archived repos, and free of local-only operational detail.
 
 Core rules:
 
@@ -20,7 +20,7 @@ Before editing, read `profile/README.md` and compare wording with `refhub-style-
 Keep the org profile:
 
 - concise;
-- lowercase and `//`-styled where that is part of the RefHub voice;
+- lowercase and `//`-styled where that is part of the refhub voice;
 - accurate about active repos and archived/deprecated repos;
 - free of local-only operational details.
 
