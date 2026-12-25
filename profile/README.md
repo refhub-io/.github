@@ -71,7 +71,7 @@ missing something? [open an issue](https://github.com/refhub-io/refhub.io/issues
 
 ## // agents
 
-`refhub-skill` lets an agent search, add, tag, relate and export papers. `refhub-paper-drafter` writes from a vault. each repo installs on its own.
+`refhub-skill` lets an agent search, add, tag, relate and export papers. `refhub-paper-drafter` writes from a vault. each repo installs on its own. once installed, `/refhub <what to do>` runs a refhub task and `/refhub paper <what to do>` runs the drafter (in codex: `$refhub …`).
 
 give an agent its own api key, from `account_settings → api_keys`. a key can be limited to chosen vaults and to reading, adding papers, exporting, or managing vaults. the same page lists the requests it made.
 
@@ -85,11 +85,11 @@ claude plugin install refhub-paper-drafter@refhub-paper-drafter
 ```
 
 <details>
-<summary>codex, gemini cli, opencode, cursor, windsurf and others</summary>
+<summary>codex, pi, opencode and other harnesses</summary>
 
 **codex**
 
-add to your Codex plugin marketplace configuration (`~/.agents/plugins/marketplace.json` or project-local):
+add to your Codex plugin marketplace configuration (`~/.agents/plugins/marketplace.json` or project-local), and the same for `refhub-paper-drafter`:
 ```json
 {
   "name": "refhub-skill",
@@ -98,24 +98,31 @@ add to your Codex plugin marketplace configuration (`~/.agents/plugins/marketpla
   "category": "Productivity"
 }
 ```
-each repo also ships its own `.agents/plugins/marketplace.json`, so cloning locally and pointing Codex at the clone works too — see each repo's README.
+then `$refhub <what to do>`. each repo also ships its own `.agents/plugins/marketplace.json`, so cloning locally and pointing Codex at the clone works too.
 
-**gemini cli · opencode**
+**pi**
 ```sh
-# gemini
-mkdir -p ~/.gemini/skills/refhub-skill && curl -o ~/.gemini/skills/refhub-skill/SKILL.md \
-  https://raw.githubusercontent.com/refhub-io/refhub-skill/main/skills/refhub-skill/SKILL.md
-
-# opencode
-mkdir -p ~/.config/opencode/skills/refhub-skill && curl -o ~/.config/opencode/skills/refhub-skill/SKILL.md \
-  https://raw.githubusercontent.com/refhub-io/refhub-skill/main/skills/refhub-skill/SKILL.md
+pi install git:github.com/refhub-io/refhub-skill
+pi install git:github.com/refhub-io/refhub-paper-drafter
 ```
 
-**cursor · windsurf · pi · other generic harnesses**
+**opencode**
+```sh
+mkdir -p ~/.config/opencode/skills/refhub-skill ~/.config/opencode/commands
+curl -o ~/.config/opencode/skills/refhub-skill/SKILL.md \
+  https://raw.githubusercontent.com/refhub-io/refhub-skill/main/skills/refhub-skill/SKILL.md
+curl -o ~/.config/opencode/commands/refhub.md \
+  https://raw.githubusercontent.com/refhub-io/refhub-skill/main/opencode/commands/refhub.md
+```
+the drafter: copy its `skills/refhub-paper-drafter/` into `~/.config/opencode/skills/` (see its README).
+
+**other harnesses**
+
+anything else (cursor, windsurf, copilot, gemini, …) gets the generic setup: each skill repo's `AGENTS.md` is a full standalone copy of its instructions, and its `skills/*/SKILL.md` folder works in agents that read [agent skills](https://agentskills.io).
 ```sh
 curl -O https://raw.githubusercontent.com/refhub-io/refhub-skill/main/AGENTS.md
 ```
-each skill repo's `AGENTS.md` is a full standalone copy of its skill instructions — no plugin system required.
+using a harness you'd like supported properly? open a pull request on the skill's repo.
 
 </details>
 
