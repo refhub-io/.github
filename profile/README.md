@@ -8,7 +8,7 @@
 
 # // refhub.io
 
-collect papers in vaults, connect them with notes and citations, and share them with the people you work with. use it in the browser, from the terminal, or through an agent. free, and open source.
+collect papers in vaults, connect them with notes and citations, and share them with the people you work with. use it in the browser, from the terminal, through an agent, or in claude and chatgpt. free, and open source.
 
 meet **Bibbi**, the refhub octopus. look for Bibbi in the app, [in your terminal](https://github.com/refhub-io/refhub-ascii) and [in a vault qr code](https://github.com/refhub-io/refhub-qr).
 
@@ -22,6 +22,7 @@ meet **Bibbi**, the refhub octopus. look for Bibbi in the app, [in your terminal
 | browser extension | [chrome and edge](https://chromewebstore.google.com/detail/refhub/ggoophlbadcgkmcpnbnfjacknccpkmgc) · [firefox](https://addons.mozilla.org/en-US/firefox/addon/refhub/) |
 | terminal | `npm install -g @refhub/cli` |
 | agents | [`refhub-skill`](https://github.com/refhub-io/refhub-skill), see [agents](#-agents) |
+| claude and chatgpt | add `https://refhub-api.netlify.app/mcp` as a connector and approve it on refhub, see [the guide](https://refhub.io/guides/chat-apps/) |
 | your own code | [api documentation](https://github.com/refhub-io/.netlify/blob/main/docs/API_USAGE.md) |
 
 ---
@@ -58,14 +59,14 @@ missing something? [open an issue](https://github.com/refhub-io/refhub.io/issues
 | repo | what it is |
 |---|---|
 | [`refhub.io`](https://github.com/refhub-io/refhub.io) | the web app. start here for issues and ideas |
-| [`.netlify`](https://github.com/refhub-io/.netlify) | the api: `/api/v1`, scoped keys, imports, search, sync, pdfs and request logs |
+| [`.netlify`](https://github.com/refhub-io/.netlify) | the api: `/api/v1`, scoped keys, imports, search, sync, pdfs and request logs, and the mcp server for claude, chatgpt and other ai apps |
 | [`refhub-extensions`](https://github.com/refhub-io/refhub-extensions) | the browser extension for chrome and firefox |
 | [`refhub-cli`](https://github.com/refhub-io/refhub-cli) | the command line, for people, scripts and agents |
 | [`refhub-skill`](https://github.com/refhub-io/refhub-skill) | teaches agents to work with refhub |
 | [`refhub-paper-drafter`](https://github.com/refhub-io/refhub-paper-drafter) | an agent skill that drafts hci and visualization papers from a vault, every claim tied to a source |
 | [`refhub-ascii`](https://github.com/refhub-io/refhub-ascii) | Bibbi for light and dark terminals |
 | [`refhub-qr`](https://github.com/refhub-io/refhub-qr) | vault qr codes |
-| [`refhub-mcp`](https://github.com/refhub-io/refhub-mcp) | an early mcp experiment, not maintained. use `refhub-skill` |
+| [`refhub-mcp`](https://github.com/refhub-io/refhub-mcp) | an early mcp experiment, not maintained. replaced by the mcp server in `.netlify` |
 
 ---
 
@@ -73,7 +74,9 @@ missing something? [open an issue](https://github.com/refhub-io/refhub.io/issues
 
 `refhub-skill` lets an agent search, add, tag, relate and export papers. `refhub-paper-drafter` writes from a vault. each repo installs on its own. once installed, `/refhub <what to do>` runs a refhub task and `/refhub paper <what to do>` runs the drafter (in codex: `$refhub …`).
 
-give an agent its own api key, from `account_settings → api_keys`. a key can be limited to chosen vaults and to reading, adding papers, exporting, or managing vaults. the same page lists the requests it made.
+in claude.ai, chatgpt or another chat app, there's nothing to install: connect refhub as a connector ([the guide](https://refhub.io/guides/chat-apps/)) and the app gets its own key with the access you approve.
+
+for coding agents, give the agent its own api key, from `account_settings → api_keys`. a key can be limited to chosen vaults and to reading, adding papers, exporting, or managing vaults. the same page lists the requests it made.
 
 **claude code**
 ```sh
